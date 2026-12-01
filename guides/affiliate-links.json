@@ -12,10 +12,11 @@
     "name": "StreamYard",
     "official_url": "https://streamyard.com",
     "pricing_url": "https://streamyard.com/pricing",
-    "affiliate_url": "",
+    "affiliate_url": "https://streamyard.com/?fpr=soushi-3b420f",
     "network": "FirstPromoter",
-    "status": "official_fallback",
-    "note": "Browser-based live studio; consumer tiers restricted to Individual use. Verified Nov 2026."
+    "status": "affiliate_live",
+    "note": "Browser-based live studio; consumer tiers restricted to Individual use. Verified Nov 2026.",
+    "updated_at": "2026-12-01"
   },
   "riverside": {
     "name": "Riverside",
