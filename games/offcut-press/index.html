@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>OFFCUT PRESS｜KitWorks Lab</title>
-  <meta name="description" content="Slide lead-type tiles in a letterpress printshop to morph intersecting words across both axes with tactile press feedback.">
+  <title>OFFCUT PRESS — 活版印刷の双方向ワードパズル｜KitWorks Lab</title>
+  <meta name="description" content="活字ブロックを組み替えて縦横同時に英単語を成立させる活版工房パズル。印刷音と紙質感の演出にこだわっています。">
   <link rel="icon" type="image/svg+xml" href="../../assets/favicon.svg">
   <style>
     :root {
@@ -42,7 +42,7 @@
     .kw-left, .kw-right {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
     }
     .kw-bar a, .kw-bar button {
@@ -56,11 +56,30 @@
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
-      transition: border-color 0.15s ease, color 0.15s ease;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
     }
     .kw-bar a:hover, .kw-bar button:hover {
       border-color: var(--accent);
       color: var(--accent);
+    }
+    .kw-lang-group {
+      display: inline-flex;
+      border: 1px solid #3c4642;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+    .kw-lang-group button {
+      border: 0;
+      border-radius: 0;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #1d2220;
+      color: var(--muted);
+    }
+    .kw-lang-group button.is-active {
+      background: var(--accent);
+      color: #161816;
     }
     .kw-title {
       font-weight: 700;
@@ -88,7 +107,7 @@
       display: block;
       background: #0b100f;
     }
-    @media (max-width: 720px) {
+    @media (max-width: 760px) {
       .kw-badge, .kw-hide-sm { display: none; }
       .kw-bar { padding: 0 8px; gap: 6px; }
     }
@@ -97,28 +116,104 @@
 <body>
   <header class="kw-bar">
     <div class="kw-left">
-      <a href="../">← Arcade</a>
-      <span class="kw-title">OFFCUT PRESS</span>
-      <span class="kw-badge">100% Local · MIT</span>
+      <a id="kw-back" href="../">← アーケード</a>
+      <span id="kw-title" class="kw-title">OFFCUT PRESS — 活版印刷の双方向ワードパズル</span>
+      <span id="kw-badge" class="kw-badge">100%ローカル・MIT</span>
     </div>
     <div class="kw-right">
-      <button type="button" id="kw-fs-btn">Fullscreen</button>
-      <a href="./play/index.html" class="kw-hide-sm">Standalone</a>
+      <div class="kw-lang-group" role="group" aria-label="Language">
+        <button type="button" data-kw-lang="ja" aria-pressed="true" class="is-active">JP</button>
+        <button type="button" data-kw-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button type="button" id="kw-fs-btn">全画面</button>
+      <a id="kw-standalone" href="./play/index.html" class="kw-hide-sm">単体で開く</a>
       <a href="https://github.com/kitworks-lab/mf-offcut-press" target="_blank" rel="noopener noreferrer" class="kw-hide-sm">GitHub</a>
-      <a href="../../tools/">Tools</a>
+      <a id="kw-extra" href="../../tools/">無料ツール</a>
     </div>
   </header>
   <main class="kw-stage" id="kw-stage">
-    <iframe class="kw-frame" id="kw-frame" src="./play/index.html" title="OFFCUT PRESS" allow="fullscreen"></iframe>
+    <iframe class="kw-frame" id="kw-frame" src="about:blank" title="OFFCUT PRESS" allow="fullscreen"></iframe>
   </main>
   <script>
     (function () {
+      var STORAGE_KEY = 'kitworks-site-lang';
+      var BASE_PLAY = "./play/index.html";
+      var COPY = {
+        ja: {
+          pageTitle: "OFFCUT PRESS — 活版印刷の双方向ワードパズル｜KitWorks Lab",
+          title: "OFFCUT PRESS — 活版印刷の双方向ワードパズル",
+          back: "← アーケード",
+          badge: '100%ローカル・MIT',
+          fs: '全画面',
+          standalone: '単体で開く',
+          extra: "無料ツール"
+        },
+        en: {
+          pageTitle: "OFFCUT PRESS — KitWorks Lab",
+          title: "OFFCUT PRESS",
+          back: "← Arcade",
+          badge: '100% Local · MIT',
+          fs: 'Fullscreen',
+          standalone: 'Standalone',
+          extra: "Tools"
+        }
+      };
+
+      function detectLang() {
+        try {
+          var q = new URLSearchParams(window.location.search || '').get('lang');
+          if (q === 'ja' || q === 'en') return q;
+          var s = window.localStorage.getItem(STORAGE_KEY);
+          if (s === 'ja' || s === 'en') return s;
+        } catch (e) {}
+        return ((navigator.language || 'ja').toLowerCase().indexOf('ja') === 0) ? 'ja' : 'en';
+      }
+
       var frame = document.getElementById('kw-frame');
       var stage = document.getElementById('kw-stage');
       var fsBtn = document.getElementById('kw-fs-btn');
-      frame.addEventListener('load', function () {
-        try { frame.contentWindow.focus(); } catch (e) {}
+      var standaloneEl = document.getElementById('kw-standalone');
+      var langBtns = document.querySelectorAll('[data-kw-lang]');
+      var currentLang = detectLang();
+      var frameLoaded = false;
+
+      function applyBar(lang, pushToFrame) {
+        currentLang = lang === 'en' ? 'en' : 'ja';
+        var c = COPY[currentLang];
+        document.documentElement.lang = currentLang;
+        document.title = c.pageTitle;
+        document.getElementById('kw-title').textContent = c.title;
+        document.getElementById('kw-back').textContent = c.back;
+        document.getElementById('kw-badge').textContent = c.badge;
+        fsBtn.textContent = c.fs;
+        standaloneEl.textContent = c.standalone;
+        standaloneEl.href = BASE_PLAY + '?lang=' + currentLang;
+        document.getElementById('kw-extra').textContent = c.extra;
+        langBtns.forEach(function (b) {
+          var active = b.getAttribute('data-kw-lang') === currentLang;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        try { window.localStorage.setItem(STORAGE_KEY, currentLang); } catch (e) {}
+        if (pushToFrame && frameLoaded) {
+          try { frame.contentWindow.postMessage({ type: 'kw-set-lang', lang: currentLang }, '*'); } catch (e) {}
+        }
+      }
+
+      langBtns.forEach(function (b) {
+        b.addEventListener('click', function () {
+          applyBar(b.getAttribute('data-kw-lang'), true);
+        });
       });
+
+      frame.addEventListener('load', function () {
+        frameLoaded = true;
+        try {
+          frame.contentWindow.postMessage({ type: 'kw-set-lang', lang: currentLang }, '*');
+          frame.contentWindow.focus();
+        } catch (e) {}
+      });
+
       fsBtn.addEventListener('click', function () {
         if (document.fullscreenElement) {
           document.exitFullscreen().catch(function () {});
@@ -126,6 +221,9 @@
           stage.requestFullscreen().catch(function () {});
         }
       });
+
+      applyBar(currentLang, false);
+      frame.src = BASE_PLAY + '?lang=' + currentLang;
     })();
   </script>
 </body>
