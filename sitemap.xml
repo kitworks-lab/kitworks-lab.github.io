@@ -1,7 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://kitworks-lab.github.io/</loc><lastmod>2026-11-23</lastmod><priority>1.0</priority></url>
-  <url><loc>https://kitworks-lab.github.io/tools/</loc><lastmod>2026-11-27</lastmod><priority>0.9</priority></url>
+  <url><loc>https://kitworks-lab.github.io/</loc><lastmod>2026-12-18</lastmod><priority>1.0</priority></url>
+  <url><loc>https://kitworks-lab.github.io/games/</loc><lastmod>2026-12-18</lastmod><priority>0.95</priority></url>
+  <url><loc>https://kitworks-lab.github.io/games/solstice-court/</loc><lastmod>2026-12-18</lastmod><priority>0.9</priority></url>
+  <url><loc>https://kitworks-lab.github.io/games/double-print/</loc><lastmod>2026-12-18</lastmod><priority>0.9</priority></url>
+  <url><loc>https://kitworks-lab.github.io/games/glassworks-kiln/</loc><lastmod>2026-12-18</lastmod><priority>0.85</priority></url>
+  <url><loc>https://kitworks-lab.github.io/games/vale-of-brass/</loc><lastmod>2026-12-18</lastmod><priority>0.85</priority></url>
+  <url><loc>https://kitworks-lab.github.io/games/calcio-solare/</loc><lastmod>2026-12-18</lastmod><priority>0.85</priority></url>
+  <url><loc>https://kitworks-lab.github.io/games/saltwood-cove/</loc><lastmod>2026-12-18</lastmod><priority>0.85</priority></url>
+  <url><loc>https://kitworks-lab.github.io/games/masons-thread/</loc><lastmod>2026-12-18</lastmod><priority>0.85</priority></url>
+  <url><loc>https://kitworks-lab.github.io/games/offcut-press/</loc><lastmod>2026-12-18</lastmod><priority>0.85</priority></url>
+  <url><loc>https://kitworks-lab.github.io/games/corsa-solara/</loc><lastmod>2026-12-18</lastmod><priority>0.85</priority></url>
+  <url><loc>https://kitworks-lab.github.io/games/fulcrum-yard/</loc><lastmod>2026-12-18</lastmod><priority>0.85</priority></url>
+  <url><loc>https://kitworks-lab.github.io/tools/</loc><lastmod>2026-12-18</lastmod><priority>0.9</priority></url>
   <url><loc>https://kitworks-lab.github.io/tools/yt-thumb-preview/</loc><lastmod>2026-11-23</lastmod><priority>0.85</priority></url>
   <url><loc>https://kitworks-lab.github.io/tools/obs-chat-css/</loc><lastmod>2026-11-23</lastmod><priority>0.85</priority></url>
   <url><loc>https://kitworks-lab.github.io/tools/image-batch-resize/</loc><lastmod>2026-11-23</lastmod><priority>0.85</priority></url>
@@ -9,6 +20,8 @@
   <url><loc>https://kitworks-lab.github.io/tools/llm-cost-calc/</loc><lastmod>2026-11-24</lastmod><priority>0.85</priority></url>
   <url><loc>https://kitworks-lab.github.io/tools/agent-stack-picks/</loc><lastmod>2026-11-27</lastmod><priority>0.85</priority></url>
   <url><loc>https://kitworks-lab.github.io/tools/free-mcp-explorer/</loc><lastmod>2026-11-27</lastmod><priority>0.85</priority></url>
+  <url><loc>https://kitworks-lab.github.io/tools/hearth-ledger/</loc><lastmod>2026-12-18</lastmod><priority>0.85</priority></url>
+  <url><loc>https://kitworks-lab.github.io/tools/kuni-stat/</loc><lastmod>2026-12-18</lastmod><priority>0.85</priority></url>
   <url><loc>https://kitworks-lab.github.io/vpm/</loc><lastmod>2026-11-23</lastmod><priority>0.85</priority></url>
   <url><loc>https://kitworks-lab.github.io/guides/</loc><lastmod>2026-11-24</lastmod><priority>0.9</priority></url>
   <url><loc>https://kitworks-lab.github.io/guides/multistream-cost-calculator/</loc><lastmod>2026-11-24</lastmod><priority>0.85</priority></url>

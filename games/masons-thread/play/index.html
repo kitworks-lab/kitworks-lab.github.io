@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mason's Thread — Architectural Cartography Maze Expedition</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="hud-bar">
+      <div class="hud-brand">
+        <span class="brand-seal" aria-hidden="true">✦</span>
+        <span class="brand-title">MASON'S THREAD</span>
+        <span id="hud-wing" class="wing-pill">WING I · CLOISTER OF ECHOES</span>
+      </div>
+      <div class="hud-telemetry">
+        <div class="tel-item">
+          <span class="tel-label">TIME</span>
+          <span id="hud-clock" class="tel-val">00:00.0</span>
+        </div>
+        <div class="tel-item">
+          <span class="tel-label">STEPS</span>
+          <span id="hud-steps" class="tel-val">0 / PAR 60</span>
+        </div>
+        <div class="tel-item">
+          <span class="tel-label">WRONG TURNS</span>
+          <span id="hud-wrong" class="tel-val">0</span>
+        </div>
+        <div id="hud-oil-wrap" class="tel-item oil-item">
+          <span class="tel-label">OIL</span>
+          <div class="oil-bar"><div id="hud-oil-fill" class="oil-fill" style="width:100%"></div></div>
+          <span id="hud-oil-val" class="tel-val">100%</span>
+        </div>
+        <div class="tel-item">
+          <span class="tel-label">MAP</span>
+          <span id="hud-map-pct" class="tel-val">0%</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="workspace">
+      <section id="maze-column">
+        <div id="maze-stage">
+          <canvas id="maze-canvas" width="960" height="620"></canvas>
+
+          <div id="title-overlay" class="overlay-card title-card">
+            <div class="card-kicker">ARCHITECTURAL CARTOGRAPHY EXPEDITION</div>
+            <h1>MASON'S THREAD</h1>
+            <p class="card-lead">Chart sunlit travertine labyrinths, read stagnant dead-end drafts before turning in, and breach mortar walls to carve your own way to the Sun-Dial Exit Seal.</p>
+            <div class="tool-brief">
+              <div><strong>[SPACE / 1] Resonance Ping</strong> — Echoes back from the Exit Seal &amp; highlights cracked walls.</div>
+              <div><strong>[E / 2 / Click] Chisel Breach</strong> — Smash cracked ochre mortar walls to open massive shortcuts.</div>
+              <div><strong>[Q / 3 / Right-Click] Chalk ×</strong> — Stamp explored junctions &amp; dead ends on floor and vellum map.</div>
+            </div>
+            <div id="wing-picker" class="wing-picker"></div>
+            <div class="card-actions">
+              <button id="btn-start" type="button" class="btn-primary">BEGIN EXPEDITION</button>
+              <span class="controls-hint">WASD / Arrows · Shift Sprint · Click to Walk</span>
+            </div>
+          </div>
+
+          <div id="ledger-overlay" class="overlay-card ledger-card hidden">
+            <div class="ledger-head">
+              <div>
+                <div class="card-kicker">EXPEDITION LEDGER</div>
+                <h2 id="ledger-title">WING CLEARED</h2>
+              </div>
+              <div class="grade-seal">
+                <span class="grade-caption">GRADE</span>
+                <strong id="ledger-grade">S</strong>
+              </div>
+            </div>
+            <div id="ledger-stats" class="ledger-grid"></div>
+            <div class="card-actions">
+              <button id="btn-next-wing" type="button" class="btn-primary">NEXT WING →</button>
+              <button id="btn-replay-wing" type="button" class="btn-secondary">REPLAY WING</button>
+            </div>
+          </div>
+
+          <div id="oil-overlay" class="overlay-card oil-card hidden">
+            <div class="card-kicker">LANTERN EXTINGUISHED</div>
+            <h2>OUT OF OIL</h2>
+            <p id="oil-out-desc" class="card-lead">0% OIL REMAINING</p>
+            <div class="card-actions">
+              <button id="btn-oil-retry" type="button" class="btn-primary">RETRY WING [R]</button>
+            </div>
+          </div>
+        </div>
+
+        <footer id="tool-belt">
+          <div class="belt-tools">
+            <button id="btn-ping" type="button" class="tool-btn">
+              <span class="tool-key">1 · SPACE</span>
+              <span class="tool-name">PING</span>
+              <span id="ping-meta" class="tool-meta">READY</span>
+            </button>
+            <button id="btn-breach" type="button" class="tool-btn">
+              <span class="tool-key">2 · E</span>
+              <span class="tool-name">BREACH</span>
+              <span id="breach-meta" class="tool-meta">×2</span>
+            </button>
+            <button id="btn-chalk" type="button" class="tool-btn">
+              <span class="tool-key">3 · Q</span>
+              <span class="tool-name">CHALK ×</span>
+              <span class="tool-meta">RMB</span>
+            </button>
+          </div>
+          <div class="belt-right">
+            <div id="key-slots" class="key-slots"></div>
+            <button id="btn-retry" type="button" class="mini-btn" title="Retry Wing (R)">↻ [R]</button>
+            <button id="btn-sound" type="button" class="mini-btn" title="Toggle Sound (M)">🔊 Sound</button>
+          </div>
+        </footer>
+      </section>
+
+      <aside id="folio-panel">
+        <div class="folio-header">
+          <span class="folio-kicker">CARTOGRAPHER'S FOLIO</span>
+          <span id="folio-wing-sub" class="folio-sub">WING I · Cloister of Echoes</span>
+        </div>
+
+        <div id="map-wrap">
+          <canvas id="map-canvas" width="288" height="390"></canvas>
+        </div>
+
+        <div class="folio-progress">
+          <div class="folio-prog-row">
+            <span id="folio-map-label">MAP 0%</span>
+            <span class="folio-note">Live Ink Survey</span>
+          </div>
+          <div class="folio-bar"><div id="folio-map-fill" class="folio-bar-fill" style="width:0%"></div></div>
+        </div>
+
+        <div class="folio-legend">
+          <div class="legend-title">SURVEYOR'S KEY</div>
+          <div class="legend-grid">
+            <div class="leg-item"><span class="sw sw-exit"></span>Exit Seal</div>
+            <div class="leg-item"><span class="sw sw-cracked"></span>Cracked Wall</div>
+            <div class="leg-item"><span class="sw sw-breach"></span>Breached Cut</div>
+            <div class="leg-item"><span class="sw sw-dead"></span>Dead End</div>
+            <div class="leg-item"><span class="sw sw-chalk">×</span>Chalk Mark</div>
+            <div class="leg-item"><span class="sw sw-mech"></span>Key / Plate</div>
+          </div>
+        </div>
+
+        <div class="folio-tip">
+          <strong>Field Note:</strong> Cool blue wisps curl from dead ends (<em>-4% oil</em> if entered). Warm gold motes drift from the Exit.
+        </div>
+      </aside>
+    </main>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

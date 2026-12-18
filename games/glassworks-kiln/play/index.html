@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glassworks: Kiln &amp; Shard — Venetian Roguelike Deckbuilder</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header id="top-bar" class="top-bar">
+      <div class="tb-left">
+        <span class="brand-seal">✦</span>
+        <span class="brand-name">GLASSWORKS</span>
+        <span class="tb-sep">·</span>
+        <span id="tb-floor" class="tb-floor">FLOOR 1/9 · EMBER FOUNDRY</span>
+      </div>
+      <div class="tb-center">
+        <div class="stat-chip stat-hp" title="Hero Vitality">
+          <span class="chip-icon">❤</span>
+          <span id="tb-hp">72 / 72</span>
+        </div>
+        <div class="stat-chip stat-florins" title="Venetian Florins">
+          <span class="chip-icon">◈</span>
+          <span id="tb-florins">40 FLORINS</span>
+        </div>
+        <div id="tb-relics" class="relic-rack" aria-label="Relics"></div>
+      </div>
+      <div class="tb-right">
+        <button id="btn-deck" class="tb-btn" type="button">DECK (<span id="tb-deck-count">10</span>)</button>
+        <button id="btn-map" class="tb-btn" type="button">MAP</button>
+        <button id="btn-mute" class="tb-btn" type="button">SOUND</button>
+      </div>
+    </header>
+
+    <main id="stage" class="stage">
+      <!-- BATTLE VIEW -->
+      <section id="view-combat" class="view view-combat">
+        <div class="arena-wrap">
+          <canvas id="arena-canvas" width="1280" height="415"></canvas>
+          <div id="combat-banner" class="combat-banner hidden"></div>
+        </div>
+        <div id="control-tray" class="control-tray">
+          <div class="tray-side tray-left">
+            <div id="energy-orb" class="energy-orb" title="Ember Energy">
+              <div class="energy-ring"></div>
+              <div id="energy-text" class="energy-value">3 / 3</div>
+              <div class="energy-label">EMBER</div>
+            </div>
+            <button id="btn-draw-pile" class="pile-btn pile-draw" type="button" title="Inspect Draw Pile [D]">
+              <span class="pile-count" id="draw-count">5</span>
+              <span class="pile-label">DRAW [D]</span>
+            </button>
+          </div>
+
+          <div id="hand-zone" class="hand-zone" aria-label="Cards in hand"></div>
+
+          <div class="tray-side tray-right">
+            <button id="btn-end-turn" class="end-turn-btn" type="button">
+              <span class="et-title">END TURN</span>
+              <span class="et-key">[E]</span>
+            </button>
+            <div class="pile-pair">
+              <button id="btn-discard-pile" class="pile-btn pile-discard" type="button" title="Inspect Discard Pile [X]">
+                <span class="pile-count" id="discard-count">0</span>
+                <span class="pile-label">DISCARD [X]</span>
+              </button>
+              <div id="exhaust-badge" class="exhaust-badge hidden" title="Exhausted cards">EXH <span id="exhaust-count">0</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BRANCHING EXPEDITION MAP VIEW -->
+      <section id="view-map" class="view view-map hidden">
+        <div class="map-canvas-wrap">
+          <canvas id="map-canvas" width="960" height="674"></canvas>
+        </div>
+        <aside id="map-sidebar" class="map-sidebar"></aside>
+      </section>
+
+      <!-- OVERLAYS (TITLE, DRAFT, REST, SHOP, SHRINE, VICTORY, DEFEAT, MODAL) -->
+      <div id="overlay-layer" class="overlay-layer hidden"></div>
+      <div id="modal-layer" class="modal-layer hidden"></div>
+    </main>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

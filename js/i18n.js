@@ -12,6 +12,7 @@
       navCompare: 'Lite / Pro 比較',
       navGuides: '解説・書籍',
       navTools: '無料Webツール',
+      navGames: '無料ゲーム',
       navGlobalGuides: 'SaaS計算機 (EN)',
       toolsStripTitle: 'ブラウザで使える無料Webツール（登録不要・ローカル処理）',
       tlHubName: '無料ツール一覧 →',
@@ -30,6 +31,8 @@
       tlVpmDesc: 'AvatarAudit LiteをVCCへ1クリック追加・PC/Questランク診断',
       tlGuidesName: '海外SaaS料金＆比較計算機 (EN) →',
       tlGuidesDesc: 'マルチ配信・メルマガ・自動化・SEO・PMの英語コスト計算機5本',
+      tlGamesName: 'KitWorks Arcade（無料ブラウザゲーム10本） →',
+      tlGamesDesc: 'Solstice Court・Double Print・5v5サッカーなど完全オフラインMITゲーム集',
 
       heroTitle: 'OBSの操作ボタンを、\n配信画面に映さない。',
       heroLead: 'タイマーの開始も、登録者カウントの+1も、OBSの「カスタムブラウザドック」から手元でワンクリック。外部サーバーやログイン不要、ローカルHTMLだけで動く配信ツールを作っています。',
@@ -204,6 +207,7 @@
       navCompare: 'Lite vs Pro',
       navGuides: 'Guides & Book',
       navTools: 'Free Tools',
+      navGames: 'Free Games',
       navGlobalGuides: 'SaaS Guides (EN)',
       toolsStripTitle: 'Free Browser-Local Web Tools (Zero Login · Zero Upload)',
       tlHubName: 'All Free Tools →',
@@ -222,6 +226,8 @@
       tlVpmDesc: '1-click VCC repository for AvatarAudit Lite (PC & Quest Rank)',
       tlGuidesName: 'SaaS Cost Calculators (EN) →',
       tlGuidesDesc: '5 interactive calculators: Multistream, Newsletter, Automation, SEO & PM',
+      tlGamesName: 'KitWorks Arcade (10 Free Games) →',
+      tlGamesDesc: 'Solstice Court, Double Print, tactics, 5v5 soccer & more — 100% offline MIT',
 
       heroTitle: 'Keep OBS controls off\nyour stream canvas.',
       heroLead: 'Start a Pomodoro session or bump a subscriber goal with one click from OBS Studio’s Custom Browser Dock. 100% local HTML widgets—no accounts, no cloud servers, no install.',

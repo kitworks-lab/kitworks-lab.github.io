@@ -1,0 +1,46 @@
+:root {
+  --desk-bg: #171c26;
+  --desk-deep: #11151d;
+  --washi: #f4ede0;
+  --vermilion: #d93829;
+  --gold: #e5a93c;
+  --sumi: #141821;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 35%, #202736 0%, var(--desk-bg) 55%, var(--desk-deep) 100%);
+  color: var(--washi);
+  font-family: "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", system-ui, -apple-system, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.desk {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#game-canvas {
+  display: block;
+  width: 100vw;
+  height: 100vh;
+  outline: none;
+  cursor: crosshair;
+  touch-action: none;
+}

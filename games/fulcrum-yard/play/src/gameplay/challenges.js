@@ -1,0 +1,3 @@
+import {CHALLENGE_LIST} from '../config.js';
+export function challengeStatus(engine,index){const p=engine.parts;let cleared=false;if(index===0)cleared=p.some(x=>x.type==='rover'&&x.x>850&&x.onDeck);if(index===1)cleared=p.filter(x=>x.type==='crate'&&x.tipped).length>=2;if(index===2)cleared=p.some(x=>x.type==='rover'&&x.x>900&&x.onDeck);if(index===3)cleared=engine.members.filter(m=>m.broken).length>=5;if(index===4)cleared=p.some(x=>x.payload&&x.x>900);return{cleared,objective:CHALLENGE_LIST[index]?.[2]||'Complete test'}}
+export function challengeName(i){return CHALLENGE_LIST[i]?.[0]||'Free Sandbox'}

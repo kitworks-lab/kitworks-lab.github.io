@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CORSA SOLARA — Sunlit Motorsport Diorama</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <canvas id="game-canvas" aria-label="Corsa Solara racing viewport"></canvas>
+
+  <!-- Compact Title / Garage / Circuit Selector Overlay -->
+  <section id="title-overlay" class="overlay-center">
+    <div class="panel title-panel">
+      <header class="title-header">
+        <div>
+          <p class="eyebrow">GRAND PRIX MEDITERRANEO · 3 LAPS · 6-CAR FIELD</p>
+          <h1>CORSA SOLARA</h1>
+        </div>
+        <div class="header-actions">
+          <label class="toggle-chip" for="mouse-steer-toggle">
+            <input type="checkbox" id="mouse-steer-toggle">
+            <span>Mouse Steer</span>
+          </label>
+          <button type="button" id="mute-chip" class="ghost-chip">SOUND: ON (M)</button>
+        </div>
+      </header>
+
+      <div class="selector-section">
+        <div class="section-label">SELECT CAR CLASS</div>
+        <div id="car-grid" class="card-grid car-grid"></div>
+      </div>
+
+      <div class="selector-section">
+        <div class="section-label">SELECT CIRCUIT</div>
+        <div id="track-grid" class="card-grid track-grid"></div>
+      </div>
+
+      <footer class="title-footer">
+        <div class="controls-strip">
+          <span><b>W/S</b> or <b>↑/↓</b> Throttle &amp; Brake</span>
+          <span><b>A/D</b> or <b>←/→</b> Steer</span>
+          <span><b>Space</b> Drift</span>
+          <span><b>R</b> Restart</span>
+          <span><b>P</b> Pause</span>
+        </div>
+        <button type="button" id="start-race-btn" class="primary-btn">START GRAND PRIX</button>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Pause Overlay -->
+  <section id="pause-overlay" class="overlay-center hidden">
+    <div class="panel pause-panel">
+      <p class="eyebrow">RACE PAUSED</p>
+      <h2>CORSA SOLARA</h2>
+      <div class="btn-col">
+        <button type="button" id="resume-btn" class="primary-btn">RESUME RACE</button>
+        <button type="button" id="pause-restart-btn" class="secondary-btn">RESTART (R)</button>
+        <button type="button" id="pause-menu-btn" class="secondary-btn">GARAGE &amp; CIRCUITS</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sleek Side-Tucked Podium Finish Card (strictly off the checkered finish line center) -->
+  <section id="podium-overlay" class="overlay-side hidden">
+    <div class="panel podium-panel">
+      <div class="podium-crest">CHECKERED FLAG</div>
+      <h2 id="podium-rank">1ST PLACE</h2>
+      <p id="podium-circuit" class="podium-sub">Riviera Corniche · Veloce 68</p>
+
+      <div class="podium-metrics">
+        <div class="metric-box">
+          <span>TOTAL TIME</span>
+          <strong id="podium-total">01:45.42</strong>
+        </div>
+        <div class="metric-box">
+          <span>BEST LAP</span>
+          <strong id="podium-best">00:34.86</strong>
+        </div>
+      </div>
+
+      <ol id="standings-list" class="standings-list"></ol>
+
+      <div class="podium-actions">
+        <button type="button" id="replay-btn" class="primary-btn">RACE AGAIN</button>
+        <button type="button" id="next-track-btn" class="secondary-btn">NEXT CIRCUIT</button>
+        <button type="button" id="garage-btn" class="secondary-btn">GARAGE</button>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

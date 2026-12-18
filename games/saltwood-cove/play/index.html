@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saltwood Cove — Field Angling &amp; Harbor Ledger</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app-shell">
+    <header id="hud-bar" aria-label="Angler telemetry bar">
+      <div class="hud-left">
+        <span class="hud-brand">SALTWOOD COVE</span>
+        <span class="hud-sep">|</span>
+        <span id="hud-spot" class="hud-pill hud-pill-spot">Alder Pier</span>
+        <span id="hud-time" class="hud-pill hud-pill-time">Day 1 · Dawn 05:40</span>
+        <span id="hud-gear" class="hud-pill hud-pill-gear">Bamboo Whip · Cork &amp; Worm</span>
+      </div>
+      <div class="hud-right">
+        <span id="hud-catch" class="hud-stat">Catch: <strong>0</strong></span>
+        <span id="hud-day-worth" class="hud-stat">Day: <strong>0g</strong></span>
+        <span id="hud-coins" class="hud-stat hud-stat-gold">Purse: <strong>45g</strong></span>
+        <button id="btn-spots" class="hud-btn" type="button">Spots [T]</button>
+        <button id="btn-ledger" class="hud-btn hud-btn-accent" type="button">Log &amp; Shop [B]</button>
+        <button id="btn-journal" class="hud-btn" type="button">Journal [J]</button>
+        <button id="btn-sound" class="hud-btn hud-btn-icon" type="button" title="Toggle Sound [M]">Sound</button>
+      </div>
+    </header>
+
+    <main id="stage">
+      <canvas id="game-canvas" width="1280" height="720" aria-label="Saltwood Cove fishing scene"></canvas>
+
+      <!-- Title Overlay -->
+      <section id="modal-title" class="overlay" aria-label="Title screen">
+        <div class="title-card">
+          <div class="eyebrow">MARITIME ANGLING &amp; FIELD NATURALISM</div>
+          <h1>SALTWOOD COVE</h1>
+          <p class="title-sub">
+            Cast across four coastal and river habitats through shifting Dawn, Noon, Dusk, and Night tides.
+            Read real nibbles from strikes, play line tension against 16 distinct species, and tally each day's worth at the harbor ledger.
+          </p>
+          <div class="controls-strip">
+            <div><kbd>HOLD SPACE / CLICK</kbd><span>Charge Cast &amp; Reel</span></div>
+            <div><kbd>W</kbd><span>Twitch Lure</span></div>
+            <div><kbd>A / D / S</kbd><span>Counter-Lean &amp; Dip on Leaps</span></div>
+            <div><kbd>T · B · J</kbd><span>Spots · Ledger &amp; Shop · Journal</span></div>
+          </div>
+          <div class="title-actions">
+            <button id="btn-start" class="btn-primary" type="button">CAST OUT [ENTER]</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Weighty Catch Reveal Card -->
+      <section id="modal-catch" class="overlay hidden" aria-label="Catch reveal">
+        <div class="field-card catch-card">
+          <div class="catch-header">
+            <div>
+              <div id="catch-rarity" class="catch-kicker">RARE CATCH</div>
+              <h2 id="catch-name">Sunburst Dorado</h2>
+              <div id="catch-latin" class="latin-name">Coryphaena solaris</div>
+            </div>
+            <div class="catch-badges">
+              <span id="catch-grade" class="grade-stamp">TROPHY</span>
+              <span id="catch-record" class="record-stamp">NEW RECORD</span>
+            </div>
+          </div>
+
+          <div class="catch-art-frame">
+            <canvas id="catch-portrait" width="420" height="176"></canvas>
+          </div>
+
+          <div class="catch-metrics">
+            <div class="metric-box">
+              <span class="metric-label">LENGTH</span>
+              <strong id="catch-cm" class="metric-value">96.4 cm</strong>
+            </div>
+            <div class="metric-box">
+              <span class="metric-label">WEIGHT</span>
+              <strong id="catch-kg" class="metric-value">8.72 kg</strong>
+            </div>
+            <div class="metric-box metric-box-gold">
+              <span class="metric-label">HARBOR VALUE</span>
+              <strong id="catch-value" class="metric-value">+142g</strong>
+            </div>
+          </div>
+
+          <p id="catch-note" class="catch-note"></p>
+          <div id="catch-day-tally" class="catch-day-tally">Day 1 Catch: 1 fish · Ledger Worth: 142g</div>
+
+          <div class="modal-actions">
+            <button id="btn-catch-continue" class="btn-primary" type="button">KEEP &amp; CONTINUE [SPACE]</button>
+            <button id="btn-catch-ledger" class="btn-secondary" type="button">OPEN HARBOR LEDGER [B]</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Harbor Catch Ledger & Tackle Shop -->
+      <section id="modal-ledger" class="overlay hidden" aria-label="Harbor catch ledger and tackle shop">
+        <div class="field-card ledger-modal">
+          <div class="modal-top">
+            <div>
+              <div class="eyebrow">SALTWOOD HARBOR EXCHANGE</div>
+              <h2>Catch Ledger &amp; Tackle Shop</h2>
+            </div>
+            <div class="modal-top-right">
+              <span id="shop-purse" class="purse-pill">Purse: 45g</span>
+              <button id="btn-close-ledger" class="btn-close" type="button">Close [ESC]</button>
+            </div>
+          </div>
+
+          <div class="ledger-columns">
+            <div class="ledger-col">
+              <div id="ledger-summary" class="ledger-summary"></div>
+              <div id="ledger-list" class="ledger-list"></div>
+              <div class="ledger-footer">
+                <button id="btn-sell-all" class="btn-primary" type="button">SELL ALL CATCH (+0g)</button>
+                <button id="btn-next-day" class="btn-secondary" type="button">REST &amp; START DAY 2</button>
+              </div>
+            </div>
+
+            <div class="shop-col">
+              <div class="shop-tabs" role="tablist">
+                <button class="shop-tab active" data-tab="rods" type="button">Rods</button>
+                <button class="shop-tab" data-tab="reels" type="button">Reels</button>
+                <button class="shop-tab" data-tab="lines" type="button">Lines</button>
+                <button class="shop-tab" data-tab="lures" type="button">Lures</button>
+              </div>
+              <div id="shop-list" class="shop-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Spot & Tide Picker -->
+      <section id="modal-spots" class="overlay hidden" aria-label="Fishing spots and tide picker">
+        <div class="field-card spots-modal">
+          <div class="modal-top">
+            <div>
+              <div class="eyebrow">CHART &amp; TIDE TABLE</div>
+              <h2>Choose Spot &amp; Time of Day</h2>
+            </div>
+            <button id="btn-close-spots" class="btn-close" type="button">Close [ESC]</button>
+          </div>
+
+          <div id="time-picker" class="time-picker"></div>
+          <div id="spot-grid" class="spot-grid"></div>
+        </div>
+      </section>
+
+      <!-- Field Journal -->
+      <section id="modal-journal" class="overlay hidden" aria-label="Field naturalist journal">
+        <div class="field-card journal-modal">
+          <div class="modal-top">
+            <div>
+              <div class="eyebrow">NATURALIST SPECIMEN INDEX</div>
+              <h2>Saltwood Field Journal</h2>
+            </div>
+            <div class="modal-top-right">
+              <span id="journal-progress" class="purse-pill">0 / 16 Species Logged</span>
+              <button id="btn-close-journal" class="btn-close" type="button">Close [ESC]</button>
+            </div>
+          </div>
+          <div id="journal-grid" class="journal-grid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
