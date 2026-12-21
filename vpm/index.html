@@ -18,18 +18,19 @@
       --rule: #d7cebf;
       --accent: #c1522b;
       --accent-hover: #a6411e;
-      --sage: #396851;
+      --navy: #0e4a73;
+      --sage: #2f6c4f;
     }
     * { box-sizing: border-box; }
     body {
       margin: 0;
       background: var(--paper);
       color: var(--ink);
-      font-family: "Hiragino Sans", "Yu Gothic UI", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-family: "Hiragino Sans", "Yu Gothic UI", "Meiryo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       line-height: 1.65;
       padding: 40px 20px 64px;
     }
-    .wrap { max-width: 820px; margin: 0 auto; }
+    .wrap { max-width: 840px; margin: 0 auto; }
     header {
       display: flex;
       justify-content: space-between;
@@ -51,9 +52,9 @@
       font-weight: 700;
       cursor: pointer;
     }
-    h1 { font-size: 32px; line-height: 1.25; margin: 0 0 12px; }
-    .lead { color: var(--ink-soft); margin: 0 0 24px; max-width: 68ch; }
-    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    h1 { font-size: 30px; line-height: 1.25; margin: 0 0 12px; }
+    .lead { color: var(--ink-soft); margin: 0 0 22px; max-width: 68ch; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -70,6 +71,12 @@
     .btn-primary { background: var(--accent); color: #fff; }
     .btn-primary:hover { background: var(--accent-hover); }
     .btn-secondary { background: var(--paper-card); color: var(--ink); }
+    .btn-sm {
+      padding: 7px 14px;
+      font-size: 13.5px;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+    .btn-navy { background: var(--navy); color: #fff; }
     .url-box {
       display: flex;
       gap: 10px;
@@ -80,16 +87,31 @@
       padding: 10px 14px;
       font-family: Consolas, "SFMono-Regular", Menlo, monospace;
       font-size: 13.5px;
-      margin-bottom: 32px;
+      margin-bottom: 24px;
       overflow-x: auto;
     }
+    .steps-box {
+      background: var(--paper-muted);
+      border: 1.5px solid var(--rule);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      font-size: 14.5px;
+    }
+    .steps-box strong { display: block; margin-bottom: 6px; font-size: 15px; }
+    .steps-box ol { margin: 4px 0 0 20px; padding: 0; }
+    .steps-box li { margin-bottom: 4px; }
     .pkg-card {
       background: var(--paper-card);
       border: 2px solid var(--ink);
       border-radius: 10px;
       padding: 22px 24px;
       box-shadow: 4px 4px 0 var(--ink);
-      margin-bottom: 20px;
+      margin-bottom: 22px;
+    }
+    .pkg-card.featured {
+      border-color: var(--navy);
+      box-shadow: 4px 4px 0 var(--navy);
     }
     .pkg-head {
       display: flex;
@@ -99,7 +121,7 @@
       flex-wrap: wrap;
       margin-bottom: 8px;
     }
-    .pkg-title { font-size: 20px; font-weight: 800; margin: 0; }
+    .pkg-title { font-size: 21px; font-weight: 800; margin: 0; }
     .tag {
       background: var(--sage);
       color: #fff;
@@ -109,6 +131,7 @@
       border-radius: 4px;
       font-family: Consolas, monospace;
     }
+    .tag-free { background: var(--accent); }
     .meta {
       font-size: 13px;
       color: var(--ink-muted);
@@ -116,7 +139,13 @@
       margin-bottom: 10px;
     }
     ul { margin: 10px 0 0 18px; padding: 0; }
-    li { margin-bottom: 4px; }
+    li { margin-bottom: 5px; }
+    .pkg-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
     footer {
       margin-top: 40px;
       padding-top: 16px;
@@ -128,6 +157,7 @@
       flex-wrap: wrap;
       gap: 10px;
     }
+    footer a { color: var(--ink-soft); }
   </style>
 </head>
 <body>
@@ -137,15 +167,43 @@
       <button class="lang-btn" id="langToggle" type="button">EN / 日本語</button>
     </header>
 
-    <h1 data-ja="VRChat Creator Companion 用公式リポジトリ" data-en="Official VRChat Creator Companion Repository">VRChat Creator Companion 用公式リポジトリ</h1>
-    <p class="lead" data-ja="ボタン1つで KitWorks Lab の Unity 2022.3 向けアバター診断ツールを VCC に追加できます。VRCSDK のバージョンに依存せず動作します。" data-en="Add KitWorks Lab's Unity 2022.3 avatar diagnostic tools to VRChat Creator Companion in one click. Zero hard dependency on VRCSDK.">ボタン1つで KitWorks Lab の Unity 2022.3 向けアバター診断ツールを VCC に追加できます。VRCSDK のバージョンに依存せず動作します。</p>
+    <h1 data-ja="ALCOM / VCC 用 公式 VPM リポジトリ" data-en="Official ALCOM / VCC VPM Repository">ALCOM / VCC 用 公式 VPM リポジトリ</h1>
+    <p class="lead" data-ja="ボタン 1 つで KitWorks Lab の VRChat アバター改変ツール（ClipGuard MA・AvatarAudit Lite）を ALCOM / VRChat Creator Companion (VCC) に追加できます。" data-en="Add KitWorks Lab's free VRChat Unity 2022.3 avatar tools (ClipGuard MA &amp; AvatarAudit Lite) to ALCOM or VRChat Creator Companion in one click.">ボタン 1 つで KitWorks Lab の VRChat アバター改変ツール（ClipGuard MA・AvatarAudit Lite）を ALCOM / VRChat Creator Companion (VCC) に追加できます。</p>
 
     <div class="cta-row">
-      <a class="btn btn-primary" href="vcc://vpm/addRepo?url=https%3A%2F%2Fkitworks-lab.github.io%2Fvpm%2Findex.json" data-ja="VCC にリポジトリを追加" data-en="Add to VCC">VCC にリポジトリを追加</a>
+      <a class="btn btn-primary" href="vcc://vpm/addRepo?url=https%3A%2F%2Fkitworks-lab.github.io%2Fvpm%2Findex.json" data-ja="ALCOM / VCC にリポジトリを追加" data-en="Add to ALCOM / VCC">ALCOM / VCC にリポジトリを追加</a>
       <button class="btn btn-secondary" id="copyBtn" type="button" data-ja="リポジトリURLをコピー" data-en="Copy Repo URL">リポジトリURLをコピー</button>
     </div>
 
     <div class="url-box" id="repoUrl">https://kitworks-lab.github.io/vpm/index.json</div>
+
+    <div class="steps-box">
+      <strong data-ja="はじめての方へ：かんたん導入 3 ステップ" data-en="Quick 3-Step Install">はじめての方へ：かんたん導入 3 ステップ</strong>
+      <ol>
+        <li data-ja="上の赤いボタン「ALCOM / VCC にリポジトリを追加」をクリックします。" data-en="Click &quot;Add to ALCOM / VCC&quot; above.">上の赤いボタン「ALCOM / VCC にリポジトリを追加」をクリックします。</li>
+        <li data-ja="ALCOM / VCC が開いたら「I Understand / 追加」を押して登録します。" data-en="When ALCOM / VCC opens, click &quot;I Understand / Add Repository&quot;.">ALCOM / VCC が開いたら「I Understand / 追加」を押して登録します。</li>
+        <li data-ja="アバタープロジェクトの「パッケージを管理」画面で入れたいツールの「＋」を押せば完了！（Modular Avatar・NDMF も自動で入ります）" data-en="Open Manage Packages on your avatar project and click &quot;+&quot; next to ClipGuard MA (Modular Avatar &amp; NDMF install automatically).">アバタープロジェクトの「パッケージを管理」画面で入れたいツールの「＋」を押せば完了！（Modular Avatar・NDMF も自動で入ります）</li>
+      </ol>
+    </div>
+
+    <article class="pkg-card featured">
+      <div class="pkg-head">
+        <h2 class="pkg-title">ClipGuard MA</h2>
+        <span class="tag tag-free">v1.0.0 · 100% Free</span>
+      </div>
+      <div class="meta">com.kitworks.clipguard · Unity 2022.3 LTS · MA &amp; NDMF · SHA-256: ec430df6d1d7d6df...</div>
+      <p data-ja="VRChat の着せ替えで起きる「肌の突き抜け」「重ね着のズレ」を、衣装やアバターにポン付けするだけで自動解消する非破壊ツール（完全無料・全機能開放）。" data-en="100% free, full-featured non-destructive auto anti-clipping tool for VRChat avatars. Attach one component to fix skin poke-through and layered-clothing overlap automatically.">VRChat の着せ替えで起きる「肌の突き抜け」「重ね着のズレ」を、衣装やアバターにポン付けするだけで自動解消する非破壊ツール（完全無料・全機能開放）。</p>
+      <ul>
+        <li data-ja="素体を 1mm も削らない ZeroCut（素体無改変）が標準だからシルエット自然・脱衣トグルの穴あきゼロ" data-en="Body-preserving Zero-Cut default leaves your body mesh 100% untouched (zero toggle holes)">素体を 1mm も削らない ZeroCut（素体無改変）が標準だからシルエット自然・脱衣トグルの穴あきゼロ</li>
+        <li data-ja="服にポン付け＆アバター全体の両方に対応／非対応衣装ボーン整列・帽子フィット・6ポーズ先回り・保護ブラシすべて無料" data-en="Outfit-scoped or full-avatar mode, non-native bone alignment, headgear fit, 6-pose check &amp; protection brush — all free">服にポン付け＆アバター全体の両方に対応／非対応衣装ボーン整列・帽子フィット・6ポーズ先回り・保護ブラシすべて無料</li>
+        <li data-ja="Avatar Optimizer (AAO)・TexTransTool・MA トグルと安心共存／PC・Quest 両対応（ビルド時コンポーネント自動削除）" data-en="Clean coexistence with Avatar Optimizer (AAO), TexTransTool &amp; MA toggles; PC &amp; Quest safe (zero runtime overhead)">Avatar Optimizer (AAO)・TexTransTool・MA トグルと安心共存／PC・Quest 両対応（ビルド時コンポーネント自動削除）</li>
+      </ul>
+      <div class="pkg-actions">
+        <a class="btn btn-sm btn-navy" href="./docs/ClipGuardMA_hajimete_guide.pdf" target="_blank" rel="noopener" data-ja="図解はじめてガイド (日本語 PDF)" data-en="Illustrated Guide (Japanese PDF)">図解はじめてガイド (日本語 PDF)</a>
+        <a class="btn btn-sm btn-secondary" href="./docs/ClipGuardMA_QuickStart_EN.pdf" target="_blank" rel="noopener" data-ja="Quick Start Guide (English PDF)" data-en="Quick Start Guide (English PDF)">Quick Start Guide (English PDF)</a>
+        <a class="btn btn-sm btn-secondary" href="https://kitworks.booth.pm/" target="_blank" rel="noopener" id="clipguardBoothLink" data-ja="BOOTH 配布ページ" data-en="BOOTH Page">BOOTH 配布ページ</a>
+      </div>
+    </article>
 
     <article class="pkg-card">
       <div class="pkg-head">
@@ -163,7 +221,7 @@
 
     <footer>
       <span>KitWorks Lab</span>
-      <span><a href="./index.json">index.json</a> · <a href="./com.kitworks.avataraudit.lite-1.0.0.zip">Download Lite ZIP</a></span>
+      <span><a href="./index.json">index.json</a> · <a href="./com.kitworks.clipguard-1.0.0.zip">ClipGuard MA ZIP</a> · <a href="./com.kitworks.avataraudit.lite-1.0.0.zip">AvatarAudit Lite ZIP</a></span>
     </footer>
   </div>
   <script>

@@ -4,6 +4,40 @@
   "url": "https://kitworks-lab.github.io/vpm/index.json",
   "author": "KitWorks Lab",
   "packages": {
+    "com.kitworks.clipguard": {
+      "versions": {
+        "1.0.0": {
+          "name": "com.kitworks.clipguard",
+          "displayName": "ClipGuard MA",
+          "version": "1.0.0",
+          "unity": "2022.3",
+          "description": "Free full-featured non-destructive auto anti-clipping tool for VRChat Modular Avatar / NDMF. Body-preserving Zero-Cut default, multi-layer cascade, 6-pose check, non-native bone alignment, headgear fit, and protection brush.",
+          "author": {
+            "name": "KitWorks Lab",
+            "email": "kitworkslab@gmail.com",
+            "url": "https://kitworks-lab.github.io/vpm/"
+          },
+          "license": "LicenseRef-KitWorks-Freeware",
+          "documentationUrl": "https://kitworks-lab.github.io/vpm/docs/ClipGuardMA_hajimete_guide.pdf",
+          "keywords": [
+            "vrchat",
+            "avatar",
+            "modular-avatar",
+            "ndmf",
+            "anti-clipping",
+            "outfit",
+            "non-destructive",
+            "editor"
+          ],
+          "vpmDependencies": {
+            "nadena.dev.ndmf": ">=1.4.0 <2.0.0",
+            "nadena.dev.modular-avatar": ">=1.9.0 <2.0.0"
+          },
+          "url": "https://kitworks-lab.github.io/vpm/com.kitworks.clipguard-1.0.0.zip",
+          "zipSHA256": "ec430df6d1d7d6dfd0e6a85017de15c6a8bdba0daab3a47928709e9ef614a60a"
+        }
+      }
+    },
     "com.kitworks.avataraudit.lite": {
       "versions": {
         "1.0.0": {
