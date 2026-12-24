@@ -6,6 +6,39 @@
   "packages": {
     "com.kitworks.clipguard": {
       "versions": {
+        "1.0.2": {
+          "name": "com.kitworks.clipguard",
+          "displayName": "ClipGuard MA",
+          "version": "1.0.2",
+          "unity": "2022.3",
+          "description": "Free full-featured non-destructive automatic outfit fitting & anti-clipping tool for VRChat NDMF (with optional Modular Avatar auto-integration). Body-preserving Zero-Cut (FitAndClothOnly) default + opt-in Hybrid shrink/cut, Auto Bone Alignment, Headgear Fit, Multi-Layer Cascade, 6-Pose Scan, MA Toggle-Linked Reactive Wiring, NDMF Realtime Preview, Scene Gizmo/Brush, and Diagnostics Reports.",
+          "author": {
+            "name": "KitWorks Lab",
+            "email": "kitworkslab@gmail.com",
+            "url": "https://kitworks-lab.github.io/vpm/"
+          },
+          "license": "LicenseRef-KitWorks-Freeware",
+          "documentationUrl": "https://kitworks-lab.github.io/vpm/docs/ClipGuardMA_hajimete_guide.pdf",
+          "url": "https://kitworks-lab.github.io/vpm/com.kitworks.clipguard-1.0.2.zip",
+          "keywords": [
+            "vrchat",
+            "avatar",
+            "ndmf",
+            "modular-avatar",
+            "anti-clipping",
+            "outfit",
+            "non-destructive",
+            "fitting"
+          ],
+          "vpmDependencies": {
+            "nadena.dev.ndmf": ">=1.5.0 <2.0.0"
+          },
+          "legacyPackages": [
+            "com.kitworks.clipguard.lite",
+            "com.kitworks.clipguard.pro"
+          ],
+          "zipSHA256": "aabd3c586a7008d3a0e7f5efd140bceb8fb0a9471734035454476264faacda59"
+        },
         "1.0.0": {
           "name": "com.kitworks.clipguard",
           "displayName": "ClipGuard MA",
@@ -40,6 +73,31 @@
     },
     "com.kitworks.avataraudit.lite": {
       "versions": {
+        "1.0.1": {
+          "name": "com.kitworks.avataraudit.lite",
+          "displayName": "AvatarAudit Lite",
+          "version": "1.0.1",
+          "unity": "2022.3",
+          "description": "Free VRChat Avatars 3.0 Performance Rank Inspector (PC & Android/Quest), GPU Texture VRAM Ranking, and Missing Script / Material Diagnostics.",
+          "author": {
+            "name": "KitWorks Lab",
+            "email": "kitworkslab@gmail.com",
+            "url": "https://kitworks-lab.github.io/"
+          },
+          "license": "LicenseRef-KitWorks-Freeware",
+          "keywords": [
+            "vrchat",
+            "avatar",
+            "performance",
+            "vram",
+            "optimizer",
+            "quest",
+            "editor"
+          ],
+          "vpmDependencies": {},
+          "url": "https://kitworks-lab.github.io/vpm/com.kitworks.avataraudit.lite-1.0.1.zip",
+          "zipSHA256": "5dce3552b6a64bff29ebe10c875ae23369d2aa40026573a17c55f77e179f3eac"
+        },
         "1.0.0": {
           "name": "com.kitworks.avataraudit.lite",
           "displayName": "AvatarAudit Lite",
